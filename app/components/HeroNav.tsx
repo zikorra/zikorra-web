@@ -7,7 +7,7 @@ import Image from "next/image";
 const NAV_LINKS = [
   { label: "Home", href: "/", sectionId: null },
   { label: "FAQs", href: "/#faq", sectionId: "faq" },
-  { label: "What we do", href: "/#what-we-do", sectionId: "what-we-do" },
+  { label: "Contact Us", href: "/#contact", sectionId: "contact" },
 ];
 
 export default function HeroNav() {
@@ -43,7 +43,7 @@ export default function HeroNav() {
   }, []);
 
   return (
-    <header className="flex items-center justify-between border-b border-[#EDEFF2] px-6 py-4 sm:px-10 sm:py-5 md:px-20">
+    <header className="flex items-center justify-between border-b border-[#EDEFF2] bg-white px-4 py-4 sm:px-10 sm:py-6 md:px-[max(96px,calc((100vw-1680px)/2+96px))]">
       <Link href="/" className="flex items-center gap-2">
         <Image
           src="/icon.png"
@@ -61,7 +61,7 @@ export default function HeroNav() {
         />
       </Link>
 
-      <nav aria-label="Main navigation" className="flex items-center gap-4 sm:gap-8">
+      <nav aria-label="Main navigation" className="flex items-center gap-4 sm:gap-10">
         {NAV_LINKS.map((link) => {
           const isActive = link.sectionId
             ? activeSection === link.sectionId
@@ -70,8 +70,8 @@ export default function HeroNav() {
             <Link
               key={link.label}
               href={link.href}
-              className={`text-xs leading-4 font-medium transition-colors hover:text-[#0B1220] sm:text-[15px] sm:leading-[22px] ${
-                isActive ? "text-[#0B1220]" : "text-[#8A8A8A]"
+              className={`text-sm leading-5 font-medium transition-colors hover:text-[#0B1220] sm:text-[17px] sm:leading-6 ${
+                isActive ? "text-[#0C6CF2]" : "text-[#6B6B6B]"
               }`}
             >
               {link.label}

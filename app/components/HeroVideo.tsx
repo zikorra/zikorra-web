@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import styles from "./Hero.module.css";
 
-export default function HeroVideo({ src }: { src: string }) {
+export default function HeroVideo({ src, className }: { src: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = ref.current;
@@ -33,5 +33,5 @@ export default function HeroVideo({ src }: { src: string }) {
       document.removeEventListener("click", play);
     };
   }, [src]);
-  return <video ref={ref} src={src} autoPlay muted loop playsInline preload="auto" className={styles.video} aria-label="Zikorra professionals helping a customer at home">Your browser does not support video playback.</video>;
+  return <video ref={ref} src={src} autoPlay muted loop playsInline preload="auto" className={`${styles.video} ${className ?? ""}`} aria-hidden="true" tabIndex={-1} />;
 }
