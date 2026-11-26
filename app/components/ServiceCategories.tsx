@@ -1,13 +1,5 @@
-import { BrushCleaning, Hammer, PaintRoller, Wrench, Zap } from "lucide-react";
+import ServiceWheel from "./ServiceWheel";
 import styles from "./ServiceCategories.module.css";
-
-const SERVICES = [
-  { label: "Painting", icon: PaintRoller, color: "painting" },
-  { label: "Electrical Services", icon: Zap, color: "electrical" },
-  { label: "Plumbing", icon: Wrench, color: "plumbing" },
-  { label: "Home Cleaning", icon: BrushCleaning, color: "cleaning" },
-  { label: "Carpentry", icon: Hammer, color: "carpentry" },
-];
 
 export default function ServiceCategories() {
   return (
@@ -22,19 +14,7 @@ export default function ServiceCategories() {
             verified professionals for the work your home needs all on Zikorra.
           </p>
         </div>
-        <ul
-          className={styles.services}
-          aria-label="Services available on Zikorra"
-        >
-          {SERVICES.map(({ label, icon: Icon, color }) => (
-            <li key={label} className={styles.service}>
-              <span className={`${styles.icon} ${styles[color]}`}>
-                <Icon aria-hidden="true" strokeWidth={2.25} />
-              </span>
-              <span>{label}</span>
-            </li>
-          ))}
-        </ul>
+        <ServiceWheel />
       </div>
     </section>
   );

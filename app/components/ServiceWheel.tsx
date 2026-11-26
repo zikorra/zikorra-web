@@ -1,0 +1,113 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { BrushCleaning, Hammer, PaintRoller, Wrench, Zap } from "lucide-react";
+import styles from "./ServiceCategories.module.css";
+
+const SERVICES = [
+  { label: "Painting", icon: PaintRoller, color: "painting" },
+  { label: "Electrical Services", icon: Zap, color: "electrical" },
+  { label: "Plumbing", icon: Wrench, color: "plumbing" },
+  { label: "Home Cleaning", icon: BrushCleaning, color: "cleaning" },
+  { label: "Carpentry", icon: Hammer, color: "carpentry" },
+];
+
+/** Rows are shown at once; the middle one is the focus. */
+const VISIBLE = 5;
+const CENTER = (VISIBLE - 1) / 2;
+/** Time each service rests in the centre, plus the time to roll to the next. */
+const HOLD_MS = 1900;
+const MOVE_MS = 750;
+const STEP_MS = HOLD_MS + MOVE_MS;
+/** How far rows bow out to the right as they move away from the centre. */
+const CURVE_PX = 7;
+
+function easeInOut(t: number) {
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+/** Arc offset and scale for a row `distance` rows away from the centre. */
+function placement(distance: number) {
+  const d = Math.abs(distance);
+  return `translateX(${(CURVE_PX * d * d).toFixed(2)}px) scale(${(1 - 0.06 * Math.min(d, 2)).toFixed(3)})`;
+}
+
+export default function ServiceWheel() {
+  const listRef = useRef<HTMLUListElement>(null);
+  const count = SERVICES.length;
+  // Two copies so the wheel can wrap without a visible seam.
+  const rows = [...SERVICES, ...SERVICES];
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const items = Array.from(list.children) as HTMLElement[];
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let previous = 0;
+    let elapsed = 0;
+    let visible = false;
+    let pitch = 0;
+    let rendered = -1;
+    const measure = () => {
+      pitch = items[1].offsetTop - items[0].offsetTop;
+      rendered = -1;
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(list);
+
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    observer.observe(list);
+
+    function render(rowOffset: number) {
+      if (rowOffset === rendered) return;
+      rendered = rowOffset;
+      list!.style.transform = `translateY(${(-rowOffset * pitch).toFixed(2)}px)`;
+      items.forEach((item, i) => {
+        item.style.transform = placement(i - rowOffset - CENTER);
+      });
+    }
+
+    function tick(now: number) {
+      const delta = previous ? Math.min(now - previous, 50) : 0;
+      previous = now;
+      if (!motion.matches && visible && !document.hidden) elapsed += delta;
+      const step = Math.floor(elapsed / STEP_MS);
+      const progress = Math.max(0, (elapsed % STEP_MS) - HOLD_MS) / MOVE_MS;
+      render(((step + easeInOut(Math.min(progress, 1))) % count));
+      frame = requestAnimationFrame(tick);
+    }
+
+    function reset() {
+      if (motion.matches) { elapsed = 0; render(0); }
+    }
+    motion.addEventListener("change", reset);
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      motion.removeEventListener("change", reset);
+    };
+  }, [count]);
+
+  return (
+    <div className={styles.wheel}>
+      <ul ref={listRef} className={styles.services} aria-label="Services available on Zikorra">
+        {rows.map(({ label, icon: Icon, color }, i) => (
+          <li
+            key={`${label}-${i}`}
+            className={styles.service}
+            aria-hidden={i >= count || undefined}
+            style={{ transform: placement(i - CENTER) }}
+          >
+            <span className={`${styles.icon} ${styles[color]}`}>
+              <Icon aria-hidden="true" strokeWidth={2.25} />
+            </span>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
