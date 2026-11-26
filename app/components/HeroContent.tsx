@@ -7,6 +7,8 @@ import styles from "./Hero.module.css";
 const HERO_VIDEOS = [
   "/videos/hero/hero-service-02.mp4",
   "/videos/hero/hero-service-01.mp4",
+  "/videos/hero/hero-service-03.mp4",
+  "/videos/hero/hero-service-04.mp4",
 ] as const;
 
 const AUDIENCES = {
