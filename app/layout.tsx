@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [{ url: "/images/social/zikorra-share.png", alt: "Zikorra — home services and verified artisans" }],
   },
-  icons: { apple: "/apple-icon.png" },
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
