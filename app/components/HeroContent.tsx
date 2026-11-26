@@ -1,14 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { CATEGORIES } from "./categoriesData";
 import HeroSlideshow from "./HeroSlideshow";
 import styles from "./Hero.module.css";
-
-const QUICK_CATEGORIES = ["Plumber", "Electrician", "Cleaner", "Carpenter"].map(
-  (label) => CATEGORIES.find((category) => category.label === label)!,
-);
 
 const HERO_VIDEOS = [
   "/videos/hero/hero-service-02.mp4",
@@ -79,19 +73,6 @@ export default function HeroContent() {
             />
           </svg>
         </a>
-        <ul className={styles.categories} aria-label="Home services">
-          {QUICK_CATEGORIES.map(({ icon, label }) => (
-            <li key={label}>
-              <Image
-                src={`/icons/categories/${icon}.svg`}
-                alt=""
-                width={20}
-                height={20}
-              />
-              {label}
-            </li>
-          ))}
-        </ul>
       </div>
     </>
   );
