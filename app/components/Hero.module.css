@@ -18,6 +18,11 @@
   background: #3a2c20;
   isolation: isolate;
 }
+.slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
 .video {
   position: absolute;
   inset: 0;
@@ -79,6 +84,7 @@
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.18);
 }
 .description {
+  max-width: 34em;
   margin: clamp(20px, 2.4vw, 44px) 0 0;
   font-size: clamp(16px, 1.15vw, 22px);
   line-height: 1.45;

@@ -3,23 +3,32 @@
 import { useState } from "react";
 import Image from "next/image";
 import { CATEGORIES } from "./categoriesData";
-import HeroVideo from "./HeroVideo";
+import HeroSlideshow from "./HeroSlideshow";
 import styles from "./Hero.module.css";
 
 const QUICK_CATEGORIES = ["Plumber", "Electrician", "Cleaner", "Carpenter"].map(
   (label) => CATEGORIES.find((category) => category.label === label)!,
 );
 
+const HERO_VIDEOS = [
+  "/videos/hero/hero-service-02.mp4",
+  "/videos/hero/hero-service-01.mp4",
+] as const;
+
 const AUDIENCES = {
   customer: {
     label: "Customer",
-    description: "Find plumbers, electricians, cleaners and more",
-    video: "/videos/hero/hero-service-02.mp4",
+    heading: "Nigeria’s Managed Home & Property Service Platform",
+    description:
+      "Find verified plumbers, electricians, cleaners and more. Agree on the price, pay securely and stay updated until the job is done.",
+    cta: "Find a Professional",
   },
   artisan: {
     label: "Artisan",
-    description: "Get matched with customers who need your skills",
-    video: "/videos/hero/hero-service-01.mp4",
+    heading: "Turn Your Skills Into Steady Work",
+    description:
+      "Get matched with customers who need your skills, agree on prices and manage your jobs and earnings in one app.",
+    cta: "Join as an Artisan",
   },
 } as const;
 
@@ -32,13 +41,7 @@ export default function HeroContent() {
 
   return (
     <>
-      {keys.map((key) => (
-        <HeroVideo
-          key={key}
-          src={AUDIENCES[key].video}
-          className={audience === key ? styles.videoActive : undefined}
-        />
-      ))}
+      <HeroSlideshow sources={HERO_VIDEOS} />
       <div className={styles.overlay} aria-hidden="true" />
       <div className={styles.content}>
         <div className={styles.toggle} role="group" aria-label="I am a">
@@ -54,14 +57,12 @@ export default function HeroContent() {
             </button>
           ))}
         </div>
-        <h1 className={styles.heading}>
-          Nigeria’s Managed Home &amp; Property Service Platform
-        </h1>
+        <h1 className={styles.heading}>{AUDIENCES[audience].heading}</h1>
         <p className={styles.description} aria-live="polite">
           {AUDIENCES[audience].description}
         </p>
         <a href="#waitlist" className={styles.cta}>
-          Get Started
+          {AUDIENCES[audience].cta}
           <svg
             width="18"
             height="18"
