@@ -3,14 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
   { label: "Home", href: "/", sectionId: null },
+  { label: "Services", href: "/services", sectionId: null },
   { label: "FAQs", href: "/#faq", sectionId: "faq" },
   { label: "Contact Us", href: "/#contact", sectionId: "contact" },
 ];
 
 export default function HeroNav() {
+  const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
@@ -61,16 +64,18 @@ export default function HeroNav() {
         />
       </Link>
 
-      <nav aria-label="Main navigation" className="flex items-center gap-4 sm:gap-10">
+      <nav aria-label="Main navigation" className="flex items-center gap-3 sm:gap-10">
         {NAV_LINKS.map((link) => {
           const isActive = link.sectionId
             ? activeSection === link.sectionId
-            : activeSection === null;
+            : link.href === "/"
+              ? pathname === "/" && activeSection === null
+              : pathname.startsWith(link.href);
           return (
             <Link
               key={link.label}
               href={link.href}
-              className={`text-sm leading-5 font-medium transition-colors hover:text-[#0B1220] sm:text-[17px] sm:leading-6 ${
+              className={`${link.href === "/" ? "max-sm:hidden " : ""}text-sm leading-5 font-medium transition-colors hover:text-[#0B1220] sm:text-[17px] sm:leading-6 ${
                 isActive ? "text-[#0C6CF2]" : "text-[#6B6B6B]"
               }`}
             >

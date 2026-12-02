@@ -112,8 +112,8 @@ export default function Footer() {
             </div>
             <div>
               <h3>Support</h3>
-              <a href="#faq">Help Centre</a>
-              <a href="#contact">Contact Us</a>
+              <Link href="/#faq">Help Centre</Link>
+              <Link href="/#contact">Contact Us</Link>
             </div>
             <div>
               <h3>Legal</h3>

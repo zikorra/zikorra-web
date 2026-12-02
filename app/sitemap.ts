@@ -5,6 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Include public pages, excluding fragments, dialogs and metadata routes.
   // Omit lastModified rather than inventing a fresh timestamp on each build.
   return INDEXABLE
-    ? ["/", "/privacy-policy", "/terms-of-service"].map((path) => ({ url: `${SITE_URL}${path}` }))
+    ? ["/", "/services", "/privacy-policy", "/terms-of-service"].map((path) => ({ url: `${SITE_URL}${path}` }))
     : [];
 }

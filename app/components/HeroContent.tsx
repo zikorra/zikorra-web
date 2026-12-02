@@ -17,7 +17,8 @@ const AUDIENCES = {
     heading: "Nigeria’s Managed Home & Property Service Platform",
     description:
       "Find verified plumbers, electricians, cleaners and more. Agree on the price, pay securely and stay updated until the job is done.",
-    cta: "Find a Professional",
+    cta: "Book a Service",
+    href: "/services",
   },
   artisan: {
     label: "Artisan",
@@ -25,6 +26,7 @@ const AUDIENCES = {
     description:
       "Get matched with customers who need your skills, agree on prices and manage your jobs and earnings in one app.",
     cta: "Join as an Artisan",
+    href: "#waitlist",
   },
 } as const;
 
@@ -57,7 +59,7 @@ export default function HeroContent() {
         <p className={styles.description} aria-live="polite">
           {AUDIENCES[audience].description}
         </p>
-        <a href="#waitlist" className={styles.cta}>
+        <a href={AUDIENCES[audience].href} className={styles.cta}>
           {AUDIENCES[audience].cta}
           <svg
             width="18"

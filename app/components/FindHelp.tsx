@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowRight,
   BrushCleaning,
@@ -35,7 +36,7 @@ export default function FindHelp() {
         </div>
         <h2 id="find-help-heading" className={styles.heading}>
           The right help for your home
-          <br className={styles.desktopBreak} /> is one app away.
+          <br className={styles.desktopBreak} /> is a few taps away.
         </h2>
         <p className={styles.description}>
           From repairs and cleaning to everyday maintenance, connect with
@@ -50,12 +51,12 @@ export default function FindHelp() {
             </li>
           ))}
         </ul>
-        <a href="#waitlist" className={styles.download}>
-          <span>Download Customer App</span>
+        <Link href="/services" className={styles.download}>
+          <span>Book a Service</span>
           <span className={styles.arrow}>
             <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
           </span>
-        </a>
+        </Link>
       </div>
     </section>
   );
