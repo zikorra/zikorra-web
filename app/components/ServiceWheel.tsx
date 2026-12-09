@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import {
   BrushCleaning,
   Cctv,
@@ -14,7 +15,7 @@ import {
 } from "lucide-react";
 import styles from "./ServiceCategories.module.css";
 
-export type WheelService = { label: string; slug: string };
+export type WheelService = { label: string; slug: string; href: string };
 
 /** The API has no icons yet, so each service is matched to one by its slug. */
 const LOOKS: { match: RegExp; icon: LucideIcon; color: string }[] = [
@@ -78,6 +79,20 @@ export default function ServiceWheel({ services }: { services: WheelService[] })
     let previous = 0;
     let elapsed = 0;
     let visible = false;
+    // Hold still while someone is pointing at or tabbing through the wheel,
+    // so they can click a service instead of chasing it.
+    let hovered = false;
+    let focused = false;
+    const onEnter = () => { hovered = true; };
+    const onLeave = () => { hovered = false; };
+    const onFocusIn = () => { focused = true; };
+    const onFocusOut = (event: FocusEvent) => {
+      focused = list.contains(event.relatedTarget as Node | null);
+    };
+    list.addEventListener("pointerenter", onEnter);
+    list.addEventListener("pointerleave", onLeave);
+    list.addEventListener("focusin", onFocusIn);
+    list.addEventListener("focusout", onFocusOut);
     let pitch = 0;
     let rendered = -1;
     const measure = () => {
@@ -102,7 +117,7 @@ export default function ServiceWheel({ services }: { services: WheelService[] })
     function tick(now: number) {
       const delta = previous ? Math.min(now - previous, 50) : 0;
       previous = now;
-      if (!motion.matches && visible && !document.hidden) elapsed += delta;
+      if (!motion.matches && visible && !hovered && !focused && !document.hidden) elapsed += delta;
       const step = Math.floor(elapsed / STEP_MS);
       const progress = Math.max(0, (elapsed % STEP_MS) - HOLD_MS) / MOVE_MS;
       render(((step + easeInOut(Math.min(progress, 1))) % count));
@@ -119,23 +134,30 @@ export default function ServiceWheel({ services }: { services: WheelService[] })
       observer.disconnect();
       resize.disconnect();
       motion.removeEventListener("change", reset);
+      list.removeEventListener("pointerenter", onEnter);
+      list.removeEventListener("pointerleave", onLeave);
+      list.removeEventListener("focusin", onFocusIn);
+      list.removeEventListener("focusout", onFocusOut);
     };
   }, [count]);
 
   return (
     <div className={styles.wheel}>
       <ul ref={listRef} className={styles.services} aria-label="Services available on Zikorra">
-        {rows.map(({ label, slug, icon: Icon, color }, i) => (
+        {rows.map(({ label, slug, href, icon: Icon, color }, i) => (
           <li
             key={`${slug}-${i}`}
             className={styles.service}
             aria-hidden={i >= count || undefined}
             style={{ transform: placement(i - CENTER) }}
           >
-            <span className={`${styles.icon} ${styles[color]}`}>
-              <Icon aria-hidden="true" strokeWidth={2.25} />
-            </span>
-            <span>{label}</span>
+            {/* Repeat copies are hidden from screen readers and skipped by Tab. */}
+            <Link href={href} className={styles.link} tabIndex={i >= count ? -1 : undefined}>
+              <span className={`${styles.icon} ${styles[color]}`}>
+                <Icon aria-hidden="true" strokeWidth={2.25} />
+              </span>
+              <span className={styles.label}>{label}</span>
+            </Link>
           </li>
         ))}
       </ul>
