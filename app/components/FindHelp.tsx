@@ -1,30 +1,22 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BrushCleaning,
-  Cctv,
-  Droplet,
-  Flame,
-  Hammer,
-  PaintRoller,
-  SearchCheck,
-  Shirt,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, SearchCheck } from "lucide-react";
+import { listedServices } from "./listedServices";
+import { serviceLook } from "./serviceLook";
 import styles from "./FindHelp.module.css";
 
-const SERVICES = [
-  { label: "Electrician", icon: Zap },
-  { label: "Plumber", icon: Droplet },
-  { label: "Carpenter", icon: Hammer },
-  { label: "Cleaner", icon: BrushCleaning },
-  { label: "Painter", icon: PaintRoller },
-  { label: "Welder", icon: Flame },
-  { label: "Laundry & Ironing", icon: Shirt },
-  { label: "CCTV Installer", icon: Cctv },
+const FALLBACK = [
+  { label: "Electrician", slug: "electrical-services" },
+  { label: "Plumber", slug: "plumbing" },
+  { label: "Carpenter", slug: "carpentry" },
+  { label: "Cleaner", slug: "cleaning" },
+  { label: "Painter", slug: "painting" },
+  { label: "Welder", slug: "welding" },
+  { label: "Laundry & Ironing", slug: "laundry-ironing" },
+  { label: "CCTV Installer", slug: "cctv-installation" },
 ];
 
-export default function FindHelp() {
+export default async function FindHelp() {
+  const services = await listedServices(FALLBACK);
   return (
     <section className={styles.section} aria-labelledby="find-help-heading">
       <div className={styles.container}>
@@ -44,12 +36,17 @@ export default function FindHelp() {
           Zikorra.
         </p>
         <ul className={styles.services} aria-label="Available home services">
-          {SERVICES.map(({ label, icon: Icon }) => (
-            <li key={label} className={styles.service}>
-              <Icon size={20} strokeWidth={2.5} aria-hidden="true" />
-              {label}
-            </li>
-          ))}
+          {services.map(({ label, slug, href }, i) => {
+            const { icon: Icon } = serviceLook(slug, i);
+            return (
+              <li key={slug}>
+                <Link href={href} className={styles.service}>
+                  <Icon size={20} strokeWidth={2.5} aria-hidden="true" />
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <Link href="/services" className={styles.download}>
           <span>Book a Service</span>
