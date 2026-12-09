@@ -12,6 +12,9 @@ import FindHelp from "./components/FindHelp";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 
+// The service wheel lists the API's live services; refresh them every minute.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/` },
 };

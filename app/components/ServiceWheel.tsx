@@ -1,16 +1,42 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { BrushCleaning, Hammer, PaintRoller, Wrench, Zap } from "lucide-react";
+import {
+  BrushCleaning,
+  Cctv,
+  Flame,
+  Hammer,
+  PaintRoller,
+  Shirt,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import styles from "./ServiceCategories.module.css";
 
-const SERVICES = [
-  { label: "Painting", icon: PaintRoller, color: "painting" },
-  { label: "Electrical Services", icon: Zap, color: "electrical" },
-  { label: "Plumbing", icon: Wrench, color: "plumbing" },
-  { label: "Home Cleaning", icon: BrushCleaning, color: "cleaning" },
-  { label: "Carpentry", icon: Hammer, color: "carpentry" },
+export type WheelService = { label: string; slug: string };
+
+/** The API has no icons yet, so each service is matched to one by its slug. */
+const LOOKS: { match: RegExp; icon: LucideIcon; color: string }[] = [
+  { match: /paint/, icon: PaintRoller, color: "painting" },
+  { match: /electric/, icon: Zap, color: "electrical" },
+  { match: /plumb/, icon: Wrench, color: "plumbing" },
+  { match: /clean/, icon: BrushCleaning, color: "cleaning" },
+  { match: /carpent/, icon: Hammer, color: "carpentry" },
+  { match: /weld/, icon: Flame, color: "electrical" },
+  { match: /cctv/, icon: Cctv, color: "painting" },
+  { match: /laundry|iron/, icon: Shirt, color: "plumbing" },
 ];
+const COLORS = ["painting", "electrical", "plumbing", "cleaning", "carpentry"];
+
+function look(slug: string, index: number) {
+  return (
+    LOOKS.find(({ match }) => match.test(slug)) ?? {
+      icon: Wrench,
+      color: COLORS[index % COLORS.length],
+    }
+  );
+}
 
 /** Rows are shown at once; the middle one is the focus. */
 const VISIBLE = 5;
@@ -32,11 +58,16 @@ function placement(distance: number) {
   return `translateX(${(CURVE_PX * d * d).toFixed(2)}px) scale(${(1 - 0.06 * Math.min(d, 2)).toFixed(3)})`;
 }
 
-export default function ServiceWheel() {
+export default function ServiceWheel({ services }: { services: WheelService[] }) {
   const listRef = useRef<HTMLUListElement>(null);
-  const count = SERVICES.length;
-  // Two copies so the wheel can wrap without a visible seam.
-  const rows = [...SERVICES, ...SERVICES];
+  const count = services.length;
+  // Enough copies to fill the window past the last service, so the wheel
+  // can wrap without a visible seam however few services there are.
+  const copies = Math.ceil((VISIBLE + 1) / count) + 1;
+  const rows = Array.from({ length: copies }, () => services.map((service, i) => ({
+    ...service,
+    ...look(service.slug, i),
+  }))).flat();
 
   useEffect(() => {
     const list = listRef.current;
@@ -94,9 +125,9 @@ export default function ServiceWheel() {
   return (
     <div className={styles.wheel}>
       <ul ref={listRef} className={styles.services} aria-label="Services available on Zikorra">
-        {rows.map(({ label, icon: Icon, color }, i) => (
+        {rows.map(({ label, slug, icon: Icon, color }, i) => (
           <li
-            key={`${label}-${i}`}
+            key={`${slug}-${i}`}
             className={styles.service}
             aria-hidden={i >= count || undefined}
             style={{ transform: placement(i - CENTER) }}
