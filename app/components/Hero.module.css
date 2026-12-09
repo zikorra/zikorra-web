@@ -73,6 +73,9 @@
 .toggle button:hover { color: #fff; }
 .toggle .toggleActive { background: rgba(30, 24, 20, 0.85); color: #fff; }
 .toggle button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.copy { display: grid; }
+.copySet { grid-area: 1 / 1; }
+.copyHidden { visibility: hidden; }
 .heading {
   max-width: 15.5em;
   margin: clamp(16px, 1.6vw, 28px) 0 0;
