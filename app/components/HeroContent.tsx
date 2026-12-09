@@ -11,14 +11,23 @@ const HERO_VIDEOS = [
   "/videos/hero/hero-service-04.mp4",
 ] as const;
 
-// The copy stays the same for both audiences; the toggle only swaps the button.
-const HEADING = "Nigeria’s Managed Home & Property Service Platform";
-const DESCRIPTION =
-  "Find verified plumbers, electricians, cleaners and more. Agree on the price, pay securely and stay updated until the job is done.";
-
 const AUDIENCES = {
-  customer: { label: "Customer", cta: "Book a Service", href: "/services" },
-  artisan: { label: "Artisan", cta: "Join as an Artisan", href: "#waitlist" },
+  customer: {
+    label: "Customer",
+    heading: "Nigeria’s Managed Home & Property Service Platform",
+    description:
+      "Find verified plumbers, electricians, cleaners and more. Agree on the price, pay securely and stay updated until the job is done.",
+    cta: "Book a Service",
+    href: "/services",
+  },
+  artisan: {
+    label: "Artisan",
+    heading: "Turn Your Skills Into Steady Work",
+    description:
+      "Get matched with customers who need your skills, agree on prices and manage your jobs and earnings in one app.",
+    cta: "Join as an Artisan",
+    href: "#waitlist",
+  },
 } as const;
 
 type Audience = keyof typeof AUDIENCES;
@@ -46,8 +55,10 @@ export default function HeroContent() {
             </button>
           ))}
         </div>
-        <h1 className={styles.heading}>{HEADING}</h1>
-        <p className={styles.description}>{DESCRIPTION}</p>
+        <h1 className={styles.heading}>{AUDIENCES[audience].heading}</h1>
+        <p className={styles.description} aria-live="polite">
+          {AUDIENCES[audience].description}
+        </p>
         <a href={AUDIENCES[audience].href} className={styles.cta}>
           {AUDIENCES[audience].cta}
           <svg
